@@ -115,6 +115,7 @@
     </a>
     <nav class="nav-pill" aria-label="Primary">
       <a href="#usage" class="nav-link" data-spy="usage"><span data-zh="用量">Usage</span></a>
+      <a href="#swarm" class="nav-link" data-spy="swarm"><span data-zh="Swarm 2.0">Swarm 2.0</span></a>
       <a href="#workflow" class="nav-link" data-spy="workflow"><span data-zh="工作流程">Workflow</span></a>
       <a href="#modes" class="nav-link" data-spy="modes"><span data-zh="协作模式">Modes</span></a>
       <a href="#scenario" class="nav-link" data-spy="scenario"><span data-zh="真实协作">In a run</span></a>
@@ -137,6 +138,7 @@
   <div class="overlay" id="overlay" hidden></div>
   <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile">
     <a href="#usage" class="m-link"><span data-zh="Agent 用量">Agent usage</span></a>
+    <a href="#swarm" class="m-link"><span data-zh="Swarm 2.0 工作台">Swarm 2.0 workbench</span></a>
     <a href="#workflow" class="m-link"><span data-zh="工作流程">Workflow</span></a>
     <a href="#modes" class="m-link"><span data-zh="协作模式">Modes</span></a>
     <a href="#scenario" class="m-link"><span data-zh="真实协作">In a run</span></a>
@@ -150,14 +152,14 @@
     <div class="studio-sky" aria-hidden="true"><canvas id="ribbons"></canvas></div>
     <div class="studio-stage">
     <div class="hero-inner">
-      <p class="eyebrow" data-decrypt data-text="MULTIWORK · LOCAL AGENT WORKSPACE" data-zh="multiwork · 本地 Agent 工作台">MULTIWORK · LOCAL AGENT WORKSPACE</p>
+      <p class="eyebrow" data-decrypt data-text="MULTIWORK 2.0 · LOCAL SWARM & WORKTREE WORKSPACE" data-zh="multiwork 2.0 · 本地 Swarm 与 Worktree 协作工作台">MULTIWORK 2.0 · LOCAL SWARM &amp; WORKTREE WORKSPACE</p>
 
       <h1 class="headline" id="headline" data-split>
         <span class="hl-line" data-zh="多位 Agent，">Many agents.</span>
         <span class="hl-line" data-zh="一个协作现场。">One workspace.</span>
       </h1>
 
-      <p class="subhead" data-zh="把本机 CLI 和模型 API 放进同一场对话。追踪每位成员的回复与用量，在需要时单独停止。">Bring local CLIs and model APIs into one conversation. Follow each reply, inspect usage and stop individual agents.</p>
+      <p class="subhead" data-zh="把本机编码 CLI 和模型 API 放进同一个可控工作台：支持 Git Worktree 写隔离并行开发、独立对立验证者审查、Diff 审阅合并与实时 Token 用量追踪。">Bring local coding CLIs and model APIs into one controlled workspace — with Git Worktree write isolation, independent adversarial verification, unified diff review, and live token usage tracking.</p>
 
       <div class="cta-row">
         <a class="cta-primary magnet" href="https://github.com/xuilen/multiwork/releases/download/v1.1.0/multiwork-1.1.0-windows-x64.zip">
@@ -213,8 +215,8 @@
       </div>
       <div class="stat">
         <span class="stat-glyph">#</span>
-        <span class="stat-value"><span class="count" data-target="1" data-decimals="0">0</span></span>
-        <span class="stat-label" data-zh="共享任务">Shared task</span>
+        <span class="stat-value" data-zh="Worktree">Worktree</span>
+        <span class="stat-label" data-zh="Git 分支写隔离与 Diff 审阅">Git branch isolation &amp; diff review</span>
       </div>
     </div>
 
@@ -241,6 +243,174 @@
         <span class="logo-chip"><img src="assets/agents/opencode.svg" alt="" />OpenCode</span>
         <span class="logo-chip"><img src="assets/agents/qwen.svg" alt="" />Qwen Code</span>
         <span class="logo-chip"><img src="assets/agents/opencodereview.svg" alt="" />OpenCodeReview</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SWARM 2.0 WORKBENCH SHOWCASE ================= -->
+  <section class="section swarm-showcase" id="swarm">
+    <p class="eyebrow reveal" data-reveal data-zh="2.0 架构预览 · SWARM 与 WORKTREE">2.0 ARCHITECTURE · SWARM &amp; WORKTREE</p>
+    <h2 class="section-title reveal" data-reveal data-zh="并行编码互不覆盖，独立审查安全合并。">Parallel coding in isolated worktrees. Verified before merge.</h2>
+    <p class="section-sub reveal" data-reveal data-zh="multiwork 2.0 引入轻量 Swarm 内核：按 DAG 依赖调度多位异构 Agent，在独立 Git Worktree 中并行修改代码，由未参与编写的独立验证者只读审查 Diff，最终经人工闸门一键安全合并。">multiwork 2.0 introduces a local Swarm kernel: schedule heterogeneous Agents across a DAG task board, isolate concurrent writes in Git Worktrees, run an independent read-only Verifier on every diff, and merge safely through a Human Gate.</p>
+
+    <div class="swarm-shell reveal" data-reveal data-swarm-workbench>
+      <div class="swarm-chrome">
+        <div class="swarm-chrome-left">
+          <span class="swarm-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="swarm-run-pill" data-zh="Swarm Run #04 · 2.0 源码版">Swarm Run #04 · 2.0 Source</span>
+          <span class="swarm-branch-chip">git worktree × 2</span>
+        </div>
+        <div class="swarm-tabs" role="tablist" aria-label="Swarm workbench views">
+          <button type="button" class="swarm-tab is-active" role="tab" id="swarm-tab-board" aria-selected="true" aria-controls="swarm-panel-board" data-swarm-tab="board"><span data-zh="DAG 任务板">DAG Task Board</span></button>
+          <button type="button" class="swarm-tab" role="tab" id="swarm-tab-diff" aria-selected="false" aria-controls="swarm-panel-diff" data-swarm-tab="diff"><span data-zh="Worktree Diff 审阅">Worktree Diff</span></button>
+          <button type="button" class="swarm-tab" role="tab" id="swarm-tab-gate" aria-selected="false" aria-controls="swarm-panel-gate" data-swarm-tab="gate"><span data-zh="独立验证 &amp; 人工闸门">Verifier &amp; Gate</span></button>
+        </div>
+      </div>
+
+      <!-- Panel 1: DAG Task Board -->
+      <div class="swarm-panel" id="swarm-panel-board" role="tabpanel" aria-labelledby="swarm-tab-board" data-swarm-panel="board">
+        <div class="swarm-board-grid">
+          <div class="swarm-col">
+            <div class="swarm-col-head">
+              <span class="swarm-dot is-running"></span>
+              <h3 data-zh="并行执行中 (2)">Running in Parallel (2)</h3>
+            </div>
+            <article class="swarm-card">
+              <div class="swarm-card-top">
+                <span class="swarm-task-id">task-auth-guard</span>
+                <span class="swarm-badge is-cyan">Codex</span>
+              </div>
+              <p data-zh="在独立 Worktree 中实现会话令牌刷新与边界校验。">Implement session token refresh and boundary guards in an isolated worktree.</p>
+              <div class="swarm-card-meta">
+                <code>multiwork/swarm-04/task-auth-guard</code>
+                <span class="swarm-dep" data-zh="无前置依赖">No deps</span>
+              </div>
+            </article>
+            <article class="swarm-card">
+              <div class="swarm-card-top">
+                <span class="swarm-task-id">task-ui-diff-rail</span>
+                <span class="swarm-badge is-violet">Claude Code</span>
+              </div>
+              <p data-zh="并行构建三联工作台 Diff 审阅栏与键盘快捷键。">Build the 3-pane Diff Review rail and Escape dismissal in parallel.</p>
+              <div class="swarm-card-meta">
+                <code>multiwork/swarm-04/task-ui-diff-rail</code>
+                <span class="swarm-dep" data-zh="无前置依赖">No deps</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="swarm-col">
+            <div class="swarm-col-head">
+              <span class="swarm-dot is-review"></span>
+              <h3 data-zh="独立验证中 (1)">Independent Review (1)</h3>
+            </div>
+            <article class="swarm-card is-highlight">
+              <div class="swarm-card-top">
+                <span class="swarm-task-id">task-worktree-merge</span>
+                <span class="swarm-badge is-amber" data-zh="验证者: Gemini CLI">Verifier: Gemini CLI</span>
+              </div>
+              <p data-zh="由未参与编写的只读 Agent 对照验收标准与单测证据审查 Diff。">Read-only Agent (not the author) audits Unified Diff against acceptance criteria &amp; test output.</p>
+              <div class="swarm-card-meta">
+                <span class="swarm-rule-tag" data-zh="硬约束: verifier ≠ worker">Enforced: verifier ≠ worker</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="swarm-col">
+            <div class="swarm-col-head">
+              <span class="swarm-dot is-done"></span>
+              <h3 data-zh="已通过待合并 (1)">Verified &amp; Ready (1)</h3>
+            </div>
+            <article class="swarm-card">
+              <div class="swarm-card-top">
+                <span class="swarm-task-id">task-dag-schema</span>
+                <span class="swarm-badge is-green" data-zh="审查通过">Approved</span>
+              </div>
+              <p data-zh="DAG 循环依赖检测与结构化 Mailbox 契约已通过 37 项离线单测。">DAG cycle detection &amp; structured Mailbox schema passed 37 deterministic tests.</p>
+              <div class="swarm-card-meta">
+                <code>+142 / -18</code>
+                <span class="swarm-dep" data-zh="等待合并闸门">Awaiting merge gate</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Git Worktree Diff -->
+      <div class="swarm-panel" id="swarm-panel-diff" role="tabpanel" aria-labelledby="swarm-tab-diff" data-swarm-panel="diff" hidden>
+        <div class="swarm-diff-layout">
+          <aside class="swarm-diff-files">
+            <div class="swarm-diff-branch">
+              <span data-zh="隔离分支">Isolated Branch</span>
+              <code>multiwork/swarm-04/task-auth-guard</code>
+            </div>
+            <ul>
+              <li class="is-selected"><span>desktop/src/worktree/merge-engine.cjs</span><em>+34 -6</em></li>
+              <li><span>desktop/src/swarm/verifier-policy.cjs</span><em>+22 -4</em></li>
+              <li><span>desktop/test/worktree/merge.test.cjs</span><em>+48 -0</em></li>
+            </ul>
+            <div class="swarm-diff-guard" data-zh="安全合并预检：主工作区干净 · 无分支漂移 · 零合并冲突">Pre-merge check: Clean working tree · No branch drift · 0 conflicts</div>
+          </aside>
+          <div class="swarm-diff-code">
+            <div class="swarm-diff-bar">
+              <span>desktop/src/worktree/merge-engine.cjs</span>
+              <div class="swarm-diff-actions">
+                <span class="swarm-action-pill is-primary" data-zh="安全 Squash 合并">Safe Squash Merge</span>
+                <span class="swarm-action-pill" data-zh="退回修订">Request Revision</span>
+                <span class="swarm-action-pill is-danger" data-zh="丢弃 Worktree">Discard</span>
+              </div>
+            </div>
+            <pre><code><span class="diff-hunk">@@ -42,8 +42,12 @@ async function mergeWorktreeLease(repoRoot, lease) {</span>
+<span class="diff-ctx">   const dirty = await hasUncommittedChanges(repoRoot);</span>
+<span class="diff-del">-  if (dirty) return { ok: false, reason: 'DIRTY_TREE' };</span>
+<span class="diff-add">+  if (dirty) {</span>
+<span class="diff-add">+    throw createWorktreeError('WORKTREE_DIRTY_MAIN', 'Refuse merge on dirty workspace');</span>
+<span class="diff-add">+  }</span>
+<span class="diff-ctx">   const result = await execGit(['merge', '--squash', lease.branch], repoRoot);</span>
+<span class="diff-add">+  if (result.conflicts.length &gt; 0) {</span>
+<span class="diff-add">+    await abortAndCleanSquashMsg(repoRoot);</span>
+<span class="diff-add">+    return { ok: false, conflicts: result.conflicts };</span>
+<span class="diff-add">+  }</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Independent Verifier & Human Gate -->
+      <div class="swarm-panel" id="swarm-panel-gate" role="tabpanel" aria-labelledby="swarm-tab-gate" data-swarm-panel="gate" hidden>
+        <div class="swarm-gate-grid">
+          <article class="swarm-gate-card">
+            <div class="swarm-gate-head">
+              <span class="swarm-badge is-amber" data-zh="独立对立验证者">Independent Verifier</span>
+              <span class="swarm-verdict is-pass" data-zh="结论：通过 (Approved)">Verdict: Approved</span>
+            </div>
+            <h3 data-zh="写代码与审代码强制角色隔离">Hard separation between author and reviewer</h3>
+            <p data-zh="验证者以只读权限运行，仅接收任务验收标准、Unified Diff 与测试输出证据，无法偷偷改写代码；一旦打回，自动携带结构化问题清单进入修订循环。">The Verifier runs read-only with only acceptance criteria, Unified Diff, and test logs — never write access. Changes requested automatically route structured findings back to the worker.</p>
+            <div class="swarm-evidence-row">
+              <span>Worker: <strong>Codex</strong></span>
+              <span>Verifier: <strong>Claude Code (Read-Only)</strong></span>
+              <span data-zh="单测证据: 37/37 通过">Tests: <strong>37/37 passed</strong></span>
+            </div>
+          </article>
+
+          <article class="swarm-gate-card">
+            <div class="swarm-gate-head">
+              <span class="swarm-badge is-cyan" data-zh="Human Gate 人工闸门">Human Gate</span>
+              <span class="swarm-verdict is-budget" data-zh="预算消耗 64% · 安全">Budget 64% · Safe</span>
+            </div>
+            <h3 data-zh="写权限、超预算与合并前显式审批">Explicit approval for writes, budget &amp; merge</h3>
+            <p data-zh="Run Ledger 持久化原子检查点：应用崩溃重启后自动收敛为 interrupted，保留已完成 Worktree 现场，绝不静默重跑写操作，最终合并始终由你拍板。">Run Ledger persists atomic checkpoints: after a crash or restart, active runs reconcile to interrupted without silently re-running writes. You hold the final merge key.</p>
+            <div class="swarm-budget-bar" aria-hidden="true"><i style="width: 64%"></i></div>
+            <div class="swarm-evidence-row">
+              <span data-zh="写隔离: 已授权">Write Isolation: <strong>Opt-in</strong></span>
+              <span data-zh="路径脱敏: 仅暴露 worktreeId">Sanitized IPC: <strong>worktreeId only</strong></span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="swarm-shell-foot">
+        <span data-zh="架构示意 · 已落地于仓库 main 分支（含 37 项离线 Swarm/Worktree 单测与 438 项前端测试）">Interactive architecture preview · Implemented on main (37 deterministic Swarm/Worktree tests &amp; 438 frontend tests)</span>
+        <a href="https://github.com/xuilen/multiwork#whats-new-in-20-swarm-workbench" target="_blank" rel="noopener" data-zh="查看 2.0 完整文档 ↗">Read 2.0 docs ↗</a>
       </div>
     </div>
   </section>
@@ -407,9 +577,9 @@
       </article>
       <article class="mode-card spotlight reveal" data-reveal style="--d:0.24s">
         <span class="mode-glyph-wrap"><span class="mode-glyph">#</span></span>
-        <h3 data-zh="自动讨论">Auto Discussion</h3>
-        <p data-zh="Agent 提出方案、讨论分歧、请求同伴贡献，执行授权工作并检查成果。">Agents propose, discuss differences, request peer contributions, carry out authorized work, and check results.</p>
-        <span class="mode-best" data-zh="适合希望减少人工协调的多步骤任务。">Best for multi-step work with less manual coordination.</span>
+        <h3 data-zh="Swarm 协作与自动讨论">Swarm &amp; Auto Discussion</h3>
+        <p data-zh="按 DAG 任务板分工、在独立 Git Worktree 中并行编码，经独立验证者审查 Diff 并由人工闸门安全合并。">Decompose tasks on a DAG board, code in parallel Git Worktrees, verify diffs with an independent reviewer, and merge via Human Gate.</p>
+        <span class="mode-best" data-zh="适合需要可靠代码交付的多步骤工程任务。">Best for multi-step engineering delivery with safe review.</span>
       </article>
     </div>
   </section>

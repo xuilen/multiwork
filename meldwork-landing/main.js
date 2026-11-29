@@ -813,4 +813,40 @@
     });
   }
 
+  /* =========================================================
+     17. SWARM 2.0 WORKBENCH TABS — click & keyboard navigation
+     ========================================================= */
+  var swarmWorkbench = doc.querySelector("[data-swarm-workbench]");
+  if (swarmWorkbench) {
+    var swarmTabs = Array.from(swarmWorkbench.querySelectorAll("[data-swarm-tab]"));
+    var swarmPanels = Array.from(swarmWorkbench.querySelectorAll("[data-swarm-panel]"));
+
+    function activateSwarmTab(name, focusTab) {
+      swarmTabs.forEach(function (tab) {
+        var active = tab.dataset.swarmTab === name;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focusTab) tab.focus();
+      });
+      swarmPanels.forEach(function (panel) {
+        panel.hidden = panel.dataset.swarmPanel !== name;
+      });
+    }
+
+    swarmTabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () {
+        activateSwarmTab(tab.dataset.swarmTab, false);
+      });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var dir = e.key === "ArrowRight" ? 1 : -1;
+          var next = swarmTabs[(idx + dir + swarmTabs.length) % swarmTabs.length];
+          activateSwarmTab(next.dataset.swarmTab, true);
+        }
+      });
+    });
+  }
+
 })();

@@ -22,7 +22,8 @@
     "multiwork detecting local Agent CLIs": "multiwork 检测本地 Agent CLI",
     "Agents discussing and reviewing a shared task": "Agent 讨论并检查同一个任务",
     "Auto Discussion group collaboration": "自动讨论 群组协作",
-    "Direct multimodal session with local files": "引用本地文件的多模态直接会话"
+    "Direct multimodal session with local files": "引用本地文件的多模态直接会话",
+    "Swarm workbench views": "Swarm 工作台视图"
   };
   var attributes = [];
   doc.querySelectorAll("[aria-label], img[alt]").forEach(function (el) {

@@ -332,3 +332,34 @@ test('ribbons stay still for reduced motion and stop scheduling draws outside th
     assert.equal(p.ribbonStrokes(), offscreen)
   } finally { p.dom.window.close() }
 })
+
+test('Swarm 2.0 workbench showcase tabs switch panels, support keyboard navigation and translate cleanly', () => {
+  const p = page()
+  try {
+    const boardTab = p.doc.querySelector('[data-swarm-tab="board"]')
+    const diffTab = p.doc.querySelector('[data-swarm-tab="diff"]')
+    const gateTab = p.doc.querySelector('[data-swarm-tab="gate"]')
+    const boardPanel = p.doc.querySelector('[data-swarm-panel="board"]')
+    const diffPanel = p.doc.querySelector('[data-swarm-panel="diff"]')
+    const gatePanel = p.doc.querySelector('[data-swarm-panel="gate"]')
+
+    assert.equal(boardTab.getAttribute('aria-selected'), 'true')
+    assert.equal(boardPanel.hidden, false)
+    assert.equal(diffPanel.hidden, true)
+    assert.equal(gatePanel.hidden, true)
+
+    diffTab.click()
+    assert.equal(diffTab.getAttribute('aria-selected'), 'true')
+    assert.equal(boardPanel.hidden, true)
+    assert.equal(diffPanel.hidden, false)
+
+    diffTab.dispatchEvent(new p.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    assert.equal(gateTab.getAttribute('aria-selected'), 'true')
+    assert.equal(gatePanel.hidden, false)
+
+    p.window.meldworkI18n.setLocale('zh')
+    assert.match(boardTab.textContent, /DAG 任务板/)
+    assert.match(diffTab.textContent, /Worktree Diff/)
+    assert.match(gateTab.textContent, /独立验证/)
+  } finally { p.dom.window.close() }
+})
