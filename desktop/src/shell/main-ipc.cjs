@@ -6,6 +6,7 @@ const { ADOPTION_ACTION_STATUSES } = require('../collaboration/outcome-records.c
 const { statusForHumanGateOption } = require('../gates/human-gate-coordinator.cjs')
 const { ATTACHMENT_FILE_EXTENSIONS } = require('../attachments/attachment-records.cjs')
 const { registerDeliveryIpc } = require('./delivery-ipc.cjs')
+const { registerSwarmIpc } = require('./swarm-ipc.cjs')
 const { loadedWorkPreferences, parseWorkPreferences } = require('../workspace/work-preferences.cjs')
 const { NATIVE_CONFIG_DIRECTORIES, validateNativeConfigDirectory } = require('../agents/native-config-directory.cjs')
 const { nativeSecretEnvKeys } = require('../agents/cli/native-secret-environment.cjs')
@@ -173,6 +174,16 @@ function sanitizeCloudAgentSnapshot(snapshot) {
 
 function registerDesktopIpc(options) {
   registerDeliveryIpc(options)
+  if (typeof options.getSwarmKernel === 'function' || typeof options.getWorktreeManager === 'function') {
+    registerSwarmIpc({
+      registerTrustedHandle: options.registerTrustedHandle,
+      getSwarmKernel: options.getSwarmKernel || (() => null),
+      getWorktreeManager: options.getWorktreeManager || (() => null),
+      resolveWorkspaceRoot: options.resolveWorkspaceRoot,
+      getMainWindow: options.getMainWindow,
+      isTrustedLocalWebContents: options.isTrustedLocalWebContents,
+    })
+  }
   const {
     app,
     attachmentIdsFromSnapshot,

@@ -37,3 +37,10 @@
 - Preserve unrelated user changes and never use destructive Git commands without explicit approval.
 - Commit messages should explain what changed, why it changed, and which checks were run.
 - Do not add generated dependencies, build output, credentials, or release artifacts to version control.
+
+## SDD Specs And AI Self-Iteration
+
+- Follow the SDD + TDD + Adversarial Spec Review + Code Quality Review workflow in `docs/rules/ai-engineering-playbook.md`.
+- Treat `docs/03-spec-and-design.md` as the single source of truth for 2.0 Swarm and Worktree contracts; update specs before changing contracts.
+- Record non-trivial root causes, review blockers, and structural guards in `docs/rules/lessons-learned.md` at the end of each phase.
+

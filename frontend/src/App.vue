@@ -88,7 +88,15 @@
         <section v-else class="conversation-pane">
           <ConversationHeader ref="conversationHeader" :controller="conversationHeaderController" />
 
-          <ConversationTimelineView :controller="timelineController" />
+          <SwarmWorkspaceShell
+            :conversation-id="activeGroup?.id || ''"
+            :is-group="activeGroup?.conversationType === 'group'"
+            :agent-kinds="activeGroup?.agentKinds || []"
+            :allow-write="Boolean(activeGroup?.allowWrite)"
+            :locale="locale"
+          >
+            <ConversationTimelineView :controller="timelineController" />
+          </SwarmWorkspaceShell>
 
           <ConversationComposer :controller="composerController" />
         </section>
@@ -207,6 +215,7 @@ import ConversationComposer from './components/ConversationComposer.vue'
 import WindowTitlebar from './components/WindowTitlebar.vue'
 import ConversationHeader from './components/ConversationHeader.vue'
 import ConversationTimelineView from './components/ConversationTimelineView.vue'
+import SwarmWorkspaceShell from './components/swarm/SwarmWorkspaceShell.vue'
 import HomeDashboard from './components/HomeDashboard.vue'
 import TaskBoard from './components/TaskBoard.vue'
 import WorkspaceUsage from './components/WorkspaceUsage.vue'

@@ -227,6 +227,24 @@ if (isLocalDocument) Object.assign(desktopApi, {
       'local-knowledge-connector:select', instanceId, input,
     ),
   }),
+  swarm: Object.freeze({
+    start: input => ipcRenderer.invoke('swarm:start', input),
+    get: runId => ipcRenderer.invoke('swarm:get', { runId }),
+    listByConversation: conversationId => ipcRenderer.invoke('swarm:list-by-conversation', { conversationId }),
+    controlTask: input => ipcRenderer.invoke('swarm:control-task', input),
+    cancelRun: runId => ipcRenderer.invoke('swarm:cancel-run', { runId }),
+    onEvent: callback => {
+      if (typeof callback !== 'function') return () => {}
+      const listener = (_event, payload) => callback(payload)
+      ipcRenderer.on('swarm:event', listener)
+      return () => ipcRenderer.removeListener('swarm:event', listener)
+    },
+  }),
+  worktree: Object.freeze({
+    getDiff: worktreeId => ipcRenderer.invoke('worktree:get-diff', { worktreeId }),
+    merge: input => ipcRenderer.invoke('worktree:merge', input),
+    discard: worktreeId => ipcRenderer.invoke('worktree:discard', { worktreeId }),
+  }),
 })
 
 contextBridge.exposeInMainWorld('meldworkDesktop', Object.freeze(desktopApi))

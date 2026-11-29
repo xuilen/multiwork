@@ -8,7 +8,9 @@ const TEST_SUITES = Object.freeze({
   core: ['channels', 'knowledge', 'media', 'skills'],
   runs: ['runs'],
   security: ['security', 'shell'],
+  swarm: ['swarm'],
   workspace: ['workspace', 'gates'],
+  worktree: ['worktree'],
 })
 
 function collectTestFiles(directory) {

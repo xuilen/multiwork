@@ -84,6 +84,7 @@ const {
   isTrustedLocalWebContents: isTrustedLocalWebContentsForPath,
 } = require('./shell/main-renderer-security.cjs')
 const { createRunNotificationCoordinator } = require('./shell/main-run-notifications.cjs')
+const { createSwarmRuntime } = require('./swarm/swarm-bootstrap.cjs')
 const { normalizeRunEvent } = require('./runs/run-harness.cjs')
 const { RunLedger } = require('./runs/run-ledger.cjs')
 const { LocalSkillCatalog } = require('./skills/local-skill-catalog.cjs')
@@ -123,6 +124,7 @@ function recordMainProcessFault(kind, detail) {
 process.on('unhandledRejection', reason => recordMainProcessFault('unhandledRejection', reason))
 process.on('uncaughtException', error => recordMainProcessFault('uncaughtException', error))
 let workspace = null
+let swarmRuntime = null
 let workspaceStartupError = ''
 let workspaceChangedListener = null
 let workspaceRunFinishedListener = null
@@ -991,6 +993,10 @@ function registerIpc() {
     getCloudAgentBridges: () => cloudAgentBridges,
     getMainWindow: () => mainWindow,
     getWorkspace: () => workspace,
+    getSwarmKernel: () => swarmRuntime?.swarmKernel || null,
+    getWorktreeManager: () => swarmRuntime?.worktreeManager || null,
+    resolveWorkspaceRoot: conversationId => swarmRuntime?.resolveWorkspaceRoot(conversationId),
+    isTrustedLocalWebContents,
     getNativeConfigSummary: async (kind, currentWorkspace) => {
       if (!['hermes', 'codex', 'qwen', 'zcode', 'deepseek'].includes(kind)) return null
       const shell = await nativeShellEnvironment()
@@ -1136,6 +1142,13 @@ if (!hasSingleInstanceLock) {
         attachmentStore.cleanup(attachmentReferences)
       } catch { /* orphan cleanup is best effort; the validated store remains usable */ }
     }
+    try {
+      swarmRuntime = createSwarmRuntime({
+        privateRoot: path.join(app.getPath('userData'), 'meldwork-private'),
+        getWorkspace: () => workspace,
+        getDetectedAgents: () => localAgentCatalog?.agents || [],
+      })
+    } catch { /* Swarm runtime degrades gracefully if private root is unavailable */ }
     registerIpc()
     Menu.setApplicationMenu(Menu.buildFromTemplate([
       { role: 'appMenu' },
@@ -1174,6 +1187,7 @@ if (!hasSingleInstanceLock) {
     const installRunning = Boolean(installerState?.canCancel)
     if (installRunning) installer.cancel(installerState.taskId)
     quitCleanup = runQuitCleanup([
+      () => swarmRuntime?.shutdown(),
       () => channelIngressRuntime?.shutdown(),
       () => cloudAgentBridges?.close(),
       () => cloudAgentRuntime?.shutdown(),
